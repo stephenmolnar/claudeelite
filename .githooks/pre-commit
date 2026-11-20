@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Pre-commit secrets audit. Runs scripts/audit-secrets.sh against the staged
+# diff. Blocks the commit on HIGH (literal vault value, credential shape) or
+# MEDIUM (vault-bypass: unbound secret-shape env read, hardcoded bearer,
+# UserDefaults credential key, direct VaultCore/KeychainStore outside
+# Vault itself). Allowlist tokens (Vault., rawValue, ${, etc.) are honored.
+exec "$(git rev-parse --show-toplevel)/scripts/audit-secrets.sh" --staged

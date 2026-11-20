@@ -1,0 +1,849 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10001 /* ClaudeEliteMobileApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10001; };
+		A10002 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10002; };
+		A10003 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10003; };
+		A1BE1006 /* ModelBrandLogos.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1BE1006; };
+		A10004 /* PairingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10004; };
+		A10005 /* VoiceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10005; };
+		A10006 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10006; };
+		A10201 /* DiffView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10201; };
+		A10202 /* ChatMarkdownText.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10202; };
+		A10203 /* ToolCallCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10203; };
+		A10204 /* ChatTranscriptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10204; };
+		A10205 /* ChatComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10205; };
+		A10230 /* MessageAttachmentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10230; };
+		A10210 /* TicketsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10210; };
+		A10211 /* TicketDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10211; };
+		A10212 /* TicketComposerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10212; };
+		A10213 /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10213; };
+		A10214 /* QuickReplyBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10214; };
+		A10215 /* UpdatesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10215; };
+		A10216 /* MoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10216; };
+		A10217 /* ModelPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10217; };
+		A10405 /* DatabaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10405; };
+		A1E501 /* VocabularyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E501; };
+		A10301 /* IntentLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10301; };
+		A10302 /* IntentEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10302; };
+		A10303 /* SessionIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10303; };
+		A10304 /* TicketIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10304; };
+		A10305 /* InfoIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10305; };
+		A10306 /* ClaudeEliteAppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10306; };
+		A10307 /* IntentRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10307; };
+		A10020 /* ProjectIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10020; };
+		A10021 /* ProjectPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10021; };
+		A10099 /* NewSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10099; };
+		A10007 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10007; };
+		A10008 /* QRScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10008; };
+		A10009 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10009; };
+		A10010 /* MacLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10010; };
+		A10500 /* ConversationCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10500; };
+		A10011 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10011; };
+		A10012 /* BonjourBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10012; };
+		A10013 /* SpeechController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10013; };
+		A1DA01 /* DictationVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1DA01; };
+		A10404 /* NotificationSoundPrefs.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10404; };
+		A10015 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10015; };
+		A10401 /* chime.wav in Resources */ = {isa = PBXBuildFile; fileRef = B10401; };
+		A10402 /* ding.wav in Resources */ = {isa = PBXBuildFile; fileRef = B10402; };
+		A10403 /* pop.wav in Resources */ = {isa = PBXBuildFile; fileRef = B10403; };
+		NA0001 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = NB0001; };
+		NA0002 /* ClaudeEliteMobileNSE.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = NB0000; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		SA0001 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = SB0001; };
+		SA0002 /* ClaudeEliteMobileShareExt.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = SB0000; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		B10000 /* ClaudeEliteMobile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClaudeEliteMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10001 /* ClaudeEliteMobileApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeEliteMobileApp.swift; sourceTree = "<group>"; };
+		B10002 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		B10003 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		B1BE1006 /* ModelBrandLogos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelBrandLogos.swift; sourceTree = "<group>"; };
+		B10004 /* PairingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingView.swift; sourceTree = "<group>"; };
+		B10005 /* VoiceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceView.swift; sourceTree = "<group>"; };
+		B10006 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		B10201 /* DiffView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiffView.swift; sourceTree = "<group>"; };
+		B10202 /* ChatMarkdownText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMarkdownText.swift; sourceTree = "<group>"; };
+		B10203 /* ToolCallCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolCallCard.swift; sourceTree = "<group>"; };
+		B10204 /* ChatTranscriptView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTranscriptView.swift; sourceTree = "<group>"; };
+		B10205 /* ChatComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatComposer.swift; sourceTree = "<group>"; };
+		B10230 /* MessageAttachmentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageAttachmentsView.swift; sourceTree = "<group>"; };
+		B10210 /* TicketsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicketsView.swift; sourceTree = "<group>"; };
+		B10211 /* TicketDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicketDetailView.swift; sourceTree = "<group>"; };
+		B10212 /* TicketComposerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicketComposerView.swift; sourceTree = "<group>"; };
+		B10213 /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsView.swift; sourceTree = "<group>"; };
+		B10214 /* QuickReplyBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickReplyBar.swift; sourceTree = "<group>"; };
+		B10215 /* UpdatesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdatesView.swift; sourceTree = "<group>"; };
+		B10216 /* MoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreView.swift; sourceTree = "<group>"; };
+		B10217 /* ModelPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelPicker.swift; sourceTree = "<group>"; };
+		B10405 /* DatabaseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseView.swift; sourceTree = "<group>"; };
+		B1E501 /* VocabularyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VocabularyView.swift; sourceTree = "<group>"; };
+		B10301 /* IntentLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentLink.swift; sourceTree = "<group>"; };
+		B10302 /* IntentEntities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentEntities.swift; sourceTree = "<group>"; };
+		B10303 /* SessionIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionIntents.swift; sourceTree = "<group>"; };
+		B10304 /* TicketIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicketIntents.swift; sourceTree = "<group>"; };
+		B10305 /* InfoIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoIntents.swift; sourceTree = "<group>"; };
+		B10306 /* ClaudeEliteAppShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeEliteAppShortcuts.swift; sourceTree = "<group>"; };
+		B10307 /* IntentRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentRouter.swift; sourceTree = "<group>"; };
+		B10020 /* ProjectIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectIcon.swift; sourceTree = "<group>"; };
+		B10021 /* ProjectPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectPicker.swift; sourceTree = "<group>"; };
+		B10099 /* NewSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewSessionView.swift; sourceTree = "<group>"; };
+		B10007 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B10008 /* QRScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRScannerView.swift; sourceTree = "<group>"; };
+		B10009 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		B10010 /* MacLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacLink.swift; sourceTree = "<group>"; };
+		B10500 /* ConversationCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationCache.swift; sourceTree = "<group>"; };
+		B10011 /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
+		B10012 /* BonjourBrowser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BonjourBrowser.swift; sourceTree = "<group>"; };
+		B10013 /* SpeechController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechController.swift; sourceTree = "<group>"; };
+		B1DA01 /* DictationVocabulary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationVocabulary.swift; sourceTree = "<group>"; };
+		B10404 /* NotificationSoundPrefs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSoundPrefs.swift; sourceTree = "<group>"; };
+		B10015 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B10016 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B10401 /* chime.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = chime.wav; sourceTree = "<group>"; };
+		B10402 /* ding.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = ding.wav; sourceTree = "<group>"; };
+		B10403 /* pop.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = pop.wav; sourceTree = "<group>"; };
+		NB0000 /* ClaudeEliteMobileNSE.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ClaudeEliteMobileNSE.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		NB0001 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		NB0002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		SB0000 /* ClaudeEliteMobileShareExt.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ClaudeEliteMobileShareExt.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		SB0001 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		SB0002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		SB0003 /* ShareExt.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShareExt.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C10001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXContainerItemProxy section */
+		NX0001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = J10001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = NT0001;
+			remoteInfo = ClaudeEliteMobileNSE;
+		};
+		SX0001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = J10001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = ST0001;
+			remoteInfo = ClaudeEliteMobileShareExt;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		NP0001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				NA0002 /* ClaudeEliteMobileNSE.appex in Embed Foundation Extensions */,
+				SA0002 /* ClaudeEliteMobileShareExt.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		ND0001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = NT0001 /* ClaudeEliteMobileNSE */;
+			targetProxy = NX0001 /* PBXContainerItemProxy */;
+		};
+		SD0001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = ST0001 /* ClaudeEliteMobileShareExt */;
+			targetProxy = SX0001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXGroup section */
+		D10001 = {
+			isa = PBXGroup;
+			children = (
+				D10002 /* ClaudeEliteMobile */,
+				NG0001 /* ClaudeEliteMobileNSE */,
+				SG0001 /* ClaudeEliteMobileShareExt */,
+				D10006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		NG0001 /* ClaudeEliteMobileNSE */ = {
+			isa = PBXGroup;
+			children = (
+				NB0001 /* NotificationService.swift */,
+				NB0002 /* Info.plist */,
+			);
+			path = ClaudeEliteMobileNSE;
+			sourceTree = "<group>";
+		};
+		D10002 /* ClaudeEliteMobile */ = {
+			isa = PBXGroup;
+			children = (
+				B10001 /* ClaudeEliteMobileApp.swift */,
+				D10003 /* Views */,
+				D10004 /* Models */,
+				D10005 /* Services */,
+				D10070 /* Intents */,
+				D10007 /* Utilities */,
+				D10080 /* Sounds */,
+				B10015 /* Assets.xcassets */,
+				B10016 /* Info.plist */,
+			);
+			path = ClaudeEliteMobile;
+			sourceTree = "<group>";
+		};
+		D10080 /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				B10401 /* chime.wav */,
+				B10402 /* ding.wav */,
+				B10403 /* pop.wav */,
+			);
+			path = Sounds;
+			sourceTree = "<group>";
+		};
+		D10070 /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				B10301 /* IntentLink.swift */,
+				B10307 /* IntentRouter.swift */,
+				B10302 /* IntentEntities.swift */,
+				B10303 /* SessionIntents.swift */,
+				B10304 /* TicketIntents.swift */,
+				B10305 /* InfoIntents.swift */,
+				B10306 /* ClaudeEliteAppShortcuts.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
+		D10003 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B10002 /* RootView.swift */,
+				B10004 /* PairingView.swift */,
+				B10005 /* VoiceView.swift */,
+				B10006 /* HistoryView.swift */,
+				B10020 /* ProjectIcon.swift */,
+				B10021 /* ProjectPicker.swift */,
+				B10099 /* NewSessionView.swift */,
+				B10007 /* SettingsView.swift */,
+				B10008 /* QRScannerView.swift */,
+				B10216 /* MoreView.swift */,
+				B10217 /* ModelPicker.swift */,
+				B10405 /* DatabaseView.swift */,
+				B1E501 /* VocabularyView.swift */,
+				D10050 /* Chat */,
+				D10060 /* Tickets */,
+				D10061 /* Updates */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		D10050 /* Chat */ = {
+			isa = PBXGroup;
+			children = (
+				B10201 /* DiffView.swift */,
+				B10202 /* ChatMarkdownText.swift */,
+				B10203 /* ToolCallCard.swift */,
+				B10204 /* ChatTranscriptView.swift */,
+				B10205 /* ChatComposer.swift */,
+				B10230 /* MessageAttachmentsView.swift */,
+				B10214 /* QuickReplyBar.swift */,
+			);
+			path = Chat;
+			sourceTree = "<group>";
+		};
+		D10061 /* Updates */ = {
+			isa = PBXGroup;
+			children = (
+				B10215 /* UpdatesView.swift */,
+			);
+			path = Updates;
+			sourceTree = "<group>";
+		};
+		D10060 /* Tickets */ = {
+			isa = PBXGroup;
+			children = (
+				B10210 /* TicketsView.swift */,
+				B10211 /* TicketDetailView.swift */,
+				B10212 /* TicketComposerView.swift */,
+				B10213 /* InsightsView.swift */,
+			);
+			path = Tickets;
+			sourceTree = "<group>";
+		};
+		D10004 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B10009 /* Models.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		D10005 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				B10010 /* MacLink.swift */,
+				B10500 /* ConversationCache.swift */,
+				B10011 /* Keychain.swift */,
+				B10012 /* BonjourBrowser.swift */,
+				B10013 /* SpeechController.swift */,
+				B1DA01 /* DictationVocabulary.swift */,
+				B10404 /* NotificationSoundPrefs.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		D10006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B10000 /* ClaudeEliteMobile.app */,
+				NB0000 /* ClaudeEliteMobileNSE.appex */,
+				SB0000 /* ClaudeEliteMobileShareExt.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D10007 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				B10003 /* Theme.swift */,
+				B1BE1006 /* ModelBrandLogos.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		SG0001 /* ClaudeEliteMobileShareExt */ = {
+			isa = PBXGroup;
+			children = (
+				SB0001 /* ShareViewController.swift */,
+				SB0003 /* ShareExt.entitlements */,
+				SB0002 /* Info.plist */,
+			);
+			path = ClaudeEliteMobileShareExt;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E10001 /* ClaudeEliteMobile */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F10003;
+			buildPhases = (
+				G10001 /* Sources */,
+				C10001 /* Frameworks */,
+				H10001 /* Resources */,
+				NP0001 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				ND0001 /* PBXTargetDependency */,
+				SD0001 /* PBXTargetDependency */,
+			);
+			name = ClaudeEliteMobile;
+			productName = ClaudeEliteMobile;
+			productReference = B10000 /* ClaudeEliteMobile.app */;
+			productType = "com.apple.product-type.application";
+		};
+		NT0001 /* ClaudeEliteMobileNSE */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = NL0001 /* Build configuration list for PBXNativeTarget "ClaudeEliteMobileNSE" */;
+			buildPhases = (
+				NS0001 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ClaudeEliteMobileNSE;
+			productName = ClaudeEliteMobileNSE;
+			productReference = NB0000 /* ClaudeEliteMobileNSE.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		ST0001 /* ClaudeEliteMobileShareExt */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = SL0001 /* Build configuration list for PBXNativeTarget "ClaudeEliteMobileShareExt" */;
+			buildPhases = (
+				SS0001 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ClaudeEliteMobileShareExt;
+			productName = ClaudeEliteMobileShareExt;
+			productReference = SB0000 /* ClaudeEliteMobileShareExt.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		J10001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					E10001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					NT0001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = F10001;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = D10001;
+			productRefGroup = D10006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E10001 /* ClaudeEliteMobile */,
+				NT0001 /* ClaudeEliteMobileNSE */,
+				ST0001 /* ClaudeEliteMobileShareExt */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		H10001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10015 /* Assets.xcassets in Resources */,
+				A10401 /* chime.wav in Resources */,
+				A10402 /* ding.wav in Resources */,
+				A10403 /* pop.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		G10001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10001 /* ClaudeEliteMobileApp.swift in Sources */,
+				A10002 /* RootView.swift in Sources */,
+				A10003 /* Theme.swift in Sources */,
+				A1BE1006 /* ModelBrandLogos.swift in Sources */,
+				A10004 /* PairingView.swift in Sources */,
+				A10005 /* VoiceView.swift in Sources */,
+				A10006 /* HistoryView.swift in Sources */,
+				A10201 /* DiffView.swift in Sources */,
+				A10202 /* ChatMarkdownText.swift in Sources */,
+				A10203 /* ToolCallCard.swift in Sources */,
+				A10204 /* ChatTranscriptView.swift in Sources */,
+				A10205 /* ChatComposer.swift in Sources */,
+				A10230 /* MessageAttachmentsView.swift in Sources */,
+				A10210 /* TicketsView.swift in Sources */,
+				A10211 /* TicketDetailView.swift in Sources */,
+				A10212 /* TicketComposerView.swift in Sources */,
+				A10213 /* InsightsView.swift in Sources */,
+				A10214 /* QuickReplyBar.swift in Sources */,
+				A10215 /* UpdatesView.swift in Sources */,
+				A10216 /* MoreView.swift in Sources */,
+				A10217 /* ModelPicker.swift in Sources */,
+				A10405 /* DatabaseView.swift in Sources */,
+				A1E501 /* VocabularyView.swift in Sources */,
+				A10301 /* IntentLink.swift in Sources */,
+				A10307 /* IntentRouter.swift in Sources */,
+				A10302 /* IntentEntities.swift in Sources */,
+				A10303 /* SessionIntents.swift in Sources */,
+				A10304 /* TicketIntents.swift in Sources */,
+				A10305 /* InfoIntents.swift in Sources */,
+				A10306 /* ClaudeEliteAppShortcuts.swift in Sources */,
+				A10020 /* ProjectIcon.swift in Sources */,
+				A10021 /* ProjectPicker.swift in Sources */,
+				A10099 /* NewSessionView.swift in Sources */,
+				A10007 /* SettingsView.swift in Sources */,
+				A10008 /* QRScannerView.swift in Sources */,
+				A10009 /* Models.swift in Sources */,
+				A10010 /* MacLink.swift in Sources */,
+				A10500 /* ConversationCache.swift in Sources */,
+				A10011 /* Keychain.swift in Sources */,
+				A10012 /* BonjourBrowser.swift in Sources */,
+				A10013 /* SpeechController.swift in Sources */,
+				A1DA01 /* DictationVocabulary.swift in Sources */,
+				A10404 /* NotificationSoundPrefs.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		NS0001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				NA0001 /* NotificationService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		SS0001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				SA0001 /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		K10001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		K10002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		K10003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W2R9K924TP;
+				CODE_SIGN_ENTITLEMENTS = ClaudeEliteMobile/ClaudeEliteMobile.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ClaudeEliteMobile/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "ClaudeElite";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Dictate messages into ClaudeElite on your Mac.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Transcribe your speech into your Mac's chat composer.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scan the pairing QR code shown in the ClaudeElite Mac app.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Discover and connect to ClaudeElite running on your Mac.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stephen.claudeelitemobile;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		K10004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W2R9K924TP;
+				CODE_SIGN_ENTITLEMENTS = ClaudeEliteMobile/ClaudeEliteMobile.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ClaudeEliteMobile/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "ClaudeElite";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Dictate messages into ClaudeElite on your Mac.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Transcribe your speech into your Mac's chat composer.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scan the pairing QR code shown in the ClaudeElite Mac app.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Discover and connect to ClaudeElite running on your Mac.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stephen.claudeelitemobile;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		NK0001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W2R9K924TP;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ClaudeEliteMobileNSE/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stephen.claudeelitemobile.NSE;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		NK0002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W2R9K924TP;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ClaudeEliteMobileNSE/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stephen.claudeelitemobile.NSE;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		SK0001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ClaudeEliteMobileShareExt/ShareExt.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W2R9K924TP;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ClaudeEliteMobileShareExt/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stephen.claudeelitemobile.ShareExt;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		SK0002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ClaudeEliteMobileShareExt/ShareExt.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W2R9K924TP;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ClaudeEliteMobileShareExt/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stephen.claudeelitemobile.ShareExt;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F10001 /* Build configuration list for PBXProject */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				K10001 /* Debug */,
+				K10002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F10003 /* Build configuration list for PBXNativeTarget */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				K10003 /* Debug */,
+				K10004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		NL0001 /* Build configuration list for PBXNativeTarget "ClaudeEliteMobileNSE" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				NK0001 /* Debug */,
+				NK0002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		SL0001 /* Build configuration list for PBXNativeTarget "ClaudeEliteMobileShareExt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				SK0001 /* Debug */,
+				SK0002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = J10001 /* Project object */;
+}

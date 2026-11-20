@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>Claude Elite</string>
+    <key>CFBundleDisplayName</key>
+    <string>Claude Elite</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.claudeelite.app</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundleIconName</key>
+    <string>AppIcon</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>LSUIElement</key>
+    <false/>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>Claude Elite uses events to launch the Claude CLI.</string>
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>Claude Elite reads project files and attachments from your Desktop.</string>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>Claude Elite reads project files, sessions, and attachments from your Documents folder.</string>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>Claude Elite reads attachments and downloaded files when you reference them in chat.</string>
+    <key>NSRemovableVolumesUsageDescription</key>
+    <string>Claude Elite reads files from removable volumes when you reference them in chat.</string>
+    <key>NSNetworkVolumesUsageDescription</key>
+    <string>Claude Elite reads files from network volumes when you reference them in chat.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>Claude Elite reads images from your Photo Library when you attach them to a message.</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>Claude Elite saves generated images to your Photo Library.</string>
+    <key>NSAppleMusicUsageDescription</key>
+    <string>Claude Elite reads media metadata when you reference music or media in chat.</string>
+    <key>NSContactsUsageDescription</key>
+    <string>Claude Elite reads contacts when you reference them in chat.</string>
+    <key>NSCalendarsUsageDescription</key>
+    <string>Claude Elite reads calendar entries when you reference them in chat.</string>
+    <key>NSRemindersUsageDescription</key>
+    <string>Claude Elite reads reminders when you reference them in chat.</string>
+    <key>NSSystemAdministrationUsageDescription</key>
+    <string>Claude Elite performs system administration tasks for development workflows.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Claude Elite uses your microphone (including AirPods) for hands-free voice dictation into the composer.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Claude Elite transcribes your speech into text so you can dictate messages instead of typing.</string>
+</dict>
+</plist>

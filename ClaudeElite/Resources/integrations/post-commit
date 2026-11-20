@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Git post-commit hook: scan the just-made commit for ClaudeElite ticket
+# shortIds (e.g. BUG-a4f2, IMP-e656) and close them via the local API.
+#
+# Install: copy to your repo's .git/hooks/post-commit and chmod +x.
+# Optional: prefix shortIds with "Closes " / "Fixes " to limit which get
+# closed. With no prefix, every shortId in the message is closed.
+set -euo pipefail
+
+API_JSON="${HOME}/Library/Application Support/ClaudeElite/api.json"
+TOKEN_FILE="${HOME}/Library/Application Support/ClaudeElite/api-token.txt"
+[[ -f "$API_JSON" ]] || exit 0   # silently no-op if app isn't running
+[[ -f "$TOKEN_FILE" ]] || exit 0
+
+BASE=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["baseUrl"])' "$API_JSON")
+TOKEN=$(<"$TOKEN_FILE")
+MSG=$(git log -1 --pretty=%B)
+
+# Optional: only close those preceded by Closes/Fixes/Resolves.
+SHORTIDS=$(printf '%s' "$MSG" | grep -oE '\b(BUG|FEAT|IMP|RF|PERF|SEC|DOC|TEST|CHORE|TASK|SPIKE|DEBT|INC|Q)-[A-Za-z0-9]{3,8}\b' | sort -u || true)
+
+[[ -z "$SHORTIDS" ]] && exit 0
+
+while IFS= read -r ID; do
+  [[ -z "$ID" ]] && continue
+  echo "[ce] closing $ID …"
+  curl -sS -X POST "${BASE}/v1/tickets/${ID}/close" \
+    -H "Authorization: Bearer $TOKEN" \
+    -H "Content-Type: application/json" \
+    -d "{\"description\":\"Auto-closed by git post-commit ($(git rev-parse --short HEAD))\"}" \
+    >/dev/null || echo "[ce] failed to close $ID"
+done <<< "$SHORTIDS"

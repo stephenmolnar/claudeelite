@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+# Claude Elite Ticket CLI — verb wrapper around the local HTTP API.
+# Discovers baseUrl/token via ~/Library/Application Support/ClaudeElite/api.json
+# (and api-token.txt). No deps beyond curl + python3.
+set -euo pipefail
+
+API_JSON="${HOME}/Library/Application Support/ClaudeElite/api.json"
+TOKEN_FILE="${HOME}/Library/Application Support/ClaudeElite/api-token.txt"
+
+if [[ ! -f "$API_JSON" ]]; then
+  echo "claude-elite-ticket: ClaudeElite API not running." >&2
+  echo "Start the app: open /Applications/ClaudeElite.app" >&2
+  exit 2
+fi
+
+BASE=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["baseUrl"])' "$API_JSON")
+TOKEN=$(<"$TOKEN_FILE")
+
+usage() {
+  cat <<USAGE
+claude-elite-ticket — talk to the ClaudeElite Ticket API
+
+Usage:
+  claude-elite-ticket open    --kind <k> --title <t> [--description <d>]
+                              [--priority low|med|high|critical] [--cwd <path>]
+  claude-elite-ticket close   <shortId>
+  claude-elite-ticket reopen  <shortId>
+  claude-elite-ticket edit    <shortId> [--title <t>] [--description <d>]
+                              [--kind <k>] [--priority <p>] [--status <s>]
+  claude-elite-ticket get     <shortId>
+  claude-elite-ticket list    [--status open|closed|all] [--kind <k>] [--q <text>]
+  claude-elite-ticket delete  <shortId>
+  claude-elite-ticket spec    Pretty-prints /v1/spec
+  claude-elite-ticket help    Opens Markdown agent guide in browser
+  claude-elite-ticket health  Quick health check
+  claude-elite-ticket watch   [--kinds bug,security] [--statuses open]
+                              Tails /v1/events live
+USAGE
+  exit 1
+}
+
+req() {
+  local method=$1 path=$2
+  shift 2
+  curl -sS -X "$method" "${BASE}${path}" \
+    -H "Authorization: Bearer $TOKEN" \
+    -H "Content-Type: application/json" "$@"
+}
+
+cmd=${1-}
+shift || true
+case "$cmd" in
+  open)
+    KIND=task PRI=med TITLE="" DESC="" CWD=""
+    while [[ $# -gt 0 ]]; do case "$1" in
+      --kind) KIND=$2; shift 2;;
+      --title) TITLE=$2; shift 2;;
+      --description) DESC=$2; shift 2;;
+      --priority) PRI=$2; shift 2;;
+      --cwd) CWD=$2; shift 2;;
+      *) echo "unknown flag: $1" >&2; usage;;
+    esac; done
+    [[ -z $TITLE ]] && { echo "--title is required" >&2; exit 1; }
+    BODY=$(python3 -c 'import json,sys;d={"kind":sys.argv[1],"title":sys.argv[2],"description":sys.argv[3],"priority":sys.argv[4]};
+e=sys.argv[5]
+if e: d["cwd"]=e
+print(json.dumps(d))' "$KIND" "$TITLE" "$DESC" "$PRI" "$CWD")
+    req POST /v1/tickets -d "$BODY" | python3 -m json.tool
+    ;;
+  close)   ID=${1:?shortId required}; req POST "/v1/tickets/${ID}/close"  | python3 -m json.tool ;;
+  reopen)  ID=${1:?shortId required}; req POST "/v1/tickets/${ID}/reopen" | python3 -m json.tool ;;
+  delete)  ID=${1:?shortId required}; req DELETE "/v1/tickets/${ID}"      | python3 -m json.tool ;;
+  get)     ID=${1:?shortId required}; req GET "/v1/tickets/${ID}"         | python3 -m json.tool ;;
+  edit)
+    ID=${1:?shortId required}; shift
+    declare -A FIELDS; while [[ $# -gt 0 ]]; do case "$1" in
+      --title|--description|--kind|--priority|--status)
+        key=${1#--}; FIELDS[$key]=$2; shift 2;;
+      *) echo "unknown flag: $1" >&2; usage;;
+    esac; done
+    BODY=$(python3 -c 'import json,os
+d={}
+for k in ("title","description","kind","priority","status"):
+    v=os.environ.get("F_"+k.upper(),"")
+    if v: d[k]=v
+print(json.dumps(d))' \
+      F_TITLE="${FIELDS[title]-}" \
+      F_DESCRIPTION="${FIELDS[description]-}" \
+      F_KIND="${FIELDS[kind]-}" \
+      F_PRIORITY="${FIELDS[priority]-}" \
+      F_STATUS="${FIELDS[status]-}")
+    req PATCH "/v1/tickets/${ID}" -d "$BODY" | python3 -m json.tool
+    ;;
+  list)
+    QS=""
+    while [[ $# -gt 0 ]]; do case "$1" in
+      --status|--kind|--priority|--q|--limit|--project_id)
+        key=${1#--}
+        QS="${QS:+$QS&}${key}=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$2")"
+        shift 2;;
+      *) echo "unknown flag: $1" >&2; usage;;
+    esac; done
+    PATH_="/v1/tickets"; [[ -n $QS ]] && PATH_="${PATH_}?${QS}"
+    req GET "$PATH_" | python3 -m json.tool
+    ;;
+  spec)   req GET /v1/spec | python3 -m json.tool ;;
+  help)   open "${BASE}/v1/help" ;;
+  health) curl -sS "${BASE}/v1/health" | python3 -m json.tool ;;
+  watch)
+    QS=""
+    while [[ $# -gt 0 ]]; do case "$1" in
+      --kinds|--statuses|--priorities|--project_id)
+        key=${1#--}
+        QS="${QS:+$QS&}${key}=$2"; shift 2;;
+      *) echo "unknown flag: $1" >&2; usage;;
+    esac; done
+    URL="${BASE}/v1/events"; [[ -n $QS ]] && URL="${URL}?${QS}"
+    exec curl -N -H "Authorization: Bearer $TOKEN" "$URL"
+    ;;
+  ""|"-h"|"--help"|"help"|"") usage ;;
+  *) echo "unknown command: $cmd" >&2; usage ;;
+esac

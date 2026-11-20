@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  LaunchAgent for the Vault secret daemon.
+
+  Installed to ~/Library/LaunchAgents/com.stephen.vaultd.plist by
+  scripts/install-daemon.sh. KeepAlive = true means launchd respawns the
+  process if it exits or is killed; RunAtLoad = true means it starts on
+  user login. ThrottleInterval = 5 prevents tight respawn loops if the
+  daemon hits a hard precondition crash.
+
+  Paths are absolute and substituted by install-daemon.sh — this file
+  lives in the source tree as a TEMPLATE; the rendered plist with paths
+  is what actually gets loaded by launchd.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.stephen.vaultd</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>__VAULTD_PATH__</string>
+  </array>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>KeepAlive</key>
+  <true/>
+
+  <key>ThrottleInterval</key>
+  <integer>5</integer>
+
+  <key>ProcessType</key>
+  <string>Interactive</string>
+
+  <key>StandardOutPath</key>
+  <string>__LOG_DIR__/vaultd.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>__LOG_DIR__/vaultd.err</string>
+
+  <key>WorkingDirectory</key>
+  <string>__HOME__</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>__HOME__</string>
+  </dict>
+</dict>
+</plist>

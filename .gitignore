@@ -1,0 +1,70 @@
+# Whitelist: only the suite's own directories are tracked
+/*
+!/.gitignore
+!/.githooks/
+!/scripts/
+!/README.md
+!/docs/
+!/ClaudeElite/
+!/ClaudeEliteMobile/
+!/Vault/
+!/shared/
+/shared/*
+!/shared/Socket/
+!/shared/Store/
+!/shared/inventory.json
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Icon?
+
+# Build output
+**/.build/
+**/build/
+**/DerivedData/
+**/target/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.swiftpm/
+scripts/audit-go-ast/audit-go-ast
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secrets — never commit
+backups/
+**/Backups/
+**/account.json
+*.pem
+*.p12
+*.p8
+*.key
+*.crt
+*.cer
+*.pfx
+*.kdbx
+*.mobileprovision
+*.provisionprofile
+secrets.json
+.env
+.env.*
+.envrc
+*.sqlite
+*.sqlite-*
+*.db
+*.log
+audit-output.json
+
+# Local-only artifacts
+*.bak
+*.orig
+ClaudeElite/handoff/
+Vault/profiles/
+shared/Store/chproxy/

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "comment": "Source of truth for which bundle IDs may read which Vault secrets. The Vault daemon (com.stephen.vaultd) enforces this at request time; the client-side AllSecrets accessor in each app is generated from this at build time so out-of-scope key access is a compile error.",
+  "team_id": "W2R9K924TP",
+  "vault_bundle_id": "com.stephen.vault",
+  "designated_requirement_template": "identifier \"%@\" and anchor apple generic and certificate leaf[subject.OU] = W2R9K924TP",
+  "secrets": {
+    "claudeAccountPassword": {
+      "kind": "password",
+      "issuer": "anthropic",
+      "displayName": "Claude Account Password",
+      "issuerURL": "https://claude.ai",
+      "description": "Login password for the Claude account used by ClaudeElite."
+    },
+    "githubToken": {
+      "kind": "apiToken",
+      "issuer": "github",
+      "displayName": "GitHub PAT",
+      "issuerURL": "https://github.com/settings/tokens?type=beta",
+      "description": "Fine-grained PAT used by ClaudeElite for repo metadata, README fetches and contributor lookups."
+    },
+    "exampleServiceApiKey": {
+      "kind": "api-token",
+      "issuer": "example",
+      "displayName": "Example service API key",
+      "issuerURL": null,
+      "description": "Placeholder showing how to add a secret. Scope it to an app in the `apps` block below; that app's generated accessor then exposes it."
+    }
+  },
+  "apps": {
+    "com.stephen.claudeelite": {
+      "displayName": "ClaudeElite",
+      "scopes": [
+        "claudeAccountPassword",
+        "githubToken"
+      ]
+    },
+    "com.stephen.vault": {
+      "displayName": "Vault",
+      "scopes": []
+    },
+    "com.claudeelite.app": {
+      "displayName": "ClaudeElite",
+      "scopes": [
+        "claudeAccountPassword",
+        "githubToken"
+      ],
+      "capabilities": [
+        "scan",
+        "stage"
+      ],
+      "designated_requirement": "identifier \"com.claudeelite.app\" and certificate leaf = H\"6a22157b4c3b30a09997427e15bb9e3f3afdc1d0\""
+    },
+    "com.stephen.exampleapp": {
+      "displayName": "Example App",
+      "scopes": [
+        "exampleServiceApiKey"
+      ]
+    }
+  }
+}

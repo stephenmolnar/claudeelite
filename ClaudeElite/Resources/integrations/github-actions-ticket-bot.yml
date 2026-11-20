@@ -1,0 +1,52 @@
+# Sample GitHub Actions workflow that opens a Claude Elite ticket on test
+# failures. Hits the API over an SSH tunnel back to your dev machine
+# (since the API is loopback-only). Replace HOST/USER/secrets to taste.
+#
+# Secrets needed:
+#   CE_TUNNEL_HOST            — your machine reachable over SSH
+#   CE_TUNNEL_USER            — username on that host
+#   CE_TUNNEL_KEY             — base64-encoded private key
+#   CE_TOKEN                  — value from ~/Library/Application Support/ClaudeElite/api-token.txt
+#
+name: tests-with-ticket-bot
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run tests
+        id: run
+        run: |
+          set +e
+          npm test 2>&1 | tee test.log
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+        continue-on-error: true
+
+      - name: Open SSH tunnel to ClaudeElite (loopback API)
+        if: steps.run.outputs.exit_code != '0'
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.CE_TUNNEL_KEY }}" | base64 -d > ~/.ssh/id
+          chmod 600 ~/.ssh/id
+          ssh-keyscan ${{ secrets.CE_TUNNEL_HOST }} >> ~/.ssh/known_hosts
+          ssh -i ~/.ssh/id -fN -L 47821:127.0.0.1:47821 \
+            ${{ secrets.CE_TUNNEL_USER }}@${{ secrets.CE_TUNNEL_HOST }}
+
+      - name: File a ticket on failure
+        if: steps.run.outputs.exit_code != '0'
+        env:
+          CE_TOKEN: ${{ secrets.CE_TOKEN }}
+        run: |
+          TAIL=$(tail -c 4000 test.log | python3 -c 'import sys,json;print(json.dumps(sys.stdin.read()))')
+          curl -sS -X POST http://127.0.0.1:47821/v1/tickets \
+            -H "Authorization: Bearer $CE_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{
+              \"kind\":\"bug\",
+              \"title\":\"CI test failure on ${GITHUB_REF}\",
+              \"description\":\"Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}\\n\\nTail:\\n${TAIL}\",
+              \"priority\":\"high\"
+            }"
