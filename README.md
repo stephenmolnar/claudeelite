@@ -3,6 +3,10 @@
 A native macOS front-end for the Claude Code CLI, an iPhone companion that
 drives it by voice, and a local secrets manager that both of them trust.
 
+> **Not affiliated with Anthropic.** ClaudeElite is an independent, personal project. It is not made,
+> endorsed or supported by Anthropic. "Claude" and "Claude Code" are trademarks of Anthropic, PBC, used
+> here only to describe what the app works with.
+
 ![ClaudeElite chat session](docs/screenshots/01-main.png)
 
 <sub>All screenshots are taken in the app's built-in **Demo Mode** (Settings → Demo Mode), which runs
@@ -230,3 +234,7 @@ Vault-bypass patterns). Don't bypass them with `--no-verify`.
 - **Vault launch fails with `Unsatisfied entitlements: keychain-access-groups`** — Vault must be signed with a *Developer ID Application* identity whose team matches `Vault/Vault.entitlements`.
 - **Phone shows Disconnected** — Mac and phone must be on the same network; check `curl http://localhost:47821/v1/health` on the Mac.
 - **Chats don't run** — Settings → Account → *Claude Code CLI* card shows sign-in state; use *Sign in*.
+
+## License
+
+[MIT](LICENSE) © 2026 Stephen Molnar. Not affiliated with or endorsed by Anthropic.
