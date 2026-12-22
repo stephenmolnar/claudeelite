@@ -157,4 +157,10 @@ if [ "$INSTALL_DAEMON" = 1 ]; then
   echo "→ Registering vaultd LaunchAgent…"
   bash "$VAULT_DIR/scripts/install-daemon.sh" "$DAEMON_APP/Contents/MacOS/vaultd"
 fi
+# The Dock and Finder cache icons by the bundle's modified date, which copying files
+# into Contents/ doesn't change. Without this they keep showing the old (or blank) icon.
+touch "$DEST"
+if [ "$DEST" = /Applications/Vault.app ]; then
+  /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$DEST"
+fi
 if [ "$LAUNCH" = 1 ]; then open "$DEST"; fi
