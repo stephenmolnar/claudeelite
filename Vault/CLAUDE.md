@@ -7,7 +7,7 @@ Vault ships two binaries inside the same `.app` bundle:
 | Binary | Role | Lifetime |
 |---|---|---|
 | `Vault` (Contents/MacOS/Vault) | SwiftUI GUI for managing secrets, viewing audit log, importing/exporting bundles. Optional. | User-launched |
-| `vaultd` (Contents/MacOS/vaultd) | Headless secret server. Owns the Unix-domain socket at `~/Library/Application Support/Vault/secrets.sock`, peer-verifies clients, returns scoped secrets, writes audit log. | launchd KeepAlive |
+| `vaultd` (Contents/Library/vaultd.app) | Headless secret server. Owns the Unix-domain socket at `~/Library/Application Support/Vault/secrets.sock`, peer-verifies clients, returns scoped secrets, writes audit log. | launchd KeepAlive |
 
 The daemon is registered as a LaunchAgent (`~/Library/LaunchAgents/com.stephen.vaultd.plist`) on every `Vault/deploy.sh`, with `KeepAlive=true` and `RunAtLoad=true` — the OS auto-starts it on user login and respawns it within `ThrottleInterval=5` seconds if it crashes or is killed. Logs live at `~/Library/Logs/Vault/vaultd.{log,err}`.
 

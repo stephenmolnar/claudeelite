@@ -53,7 +53,7 @@ for key in sorted(secrets.keys()):
     kind = meta.get("kind", "apiKey")
     if kind not in ALLOWED_KIND:
         kind = "apiKey"
-    issuer = meta.get("issuer", "stephen")
+    issuer = meta.get("issuer", "custom")
     issuer_url = meta.get("issuerURL")
     display = meta.get("displayName") or humanize(key)
     desc = meta.get("description") or f"{display} secret managed by Vault."

@@ -1,7 +1,7 @@
 // GENERATED FILE — do not edit by hand.
 // Source:    shared/inventory.json (`secrets` block)
 // Generator: Vault/scripts/generate-secret-catalog.sh
-// Run at:    2026-11-20T20:53:37Z
+// Run at:    2026-12-22T00:54:06Z
 //
 // Adding/removing a secret means editing inventory.json, not this file.
 // Vault/deploy.sh re-runs the generator on every build so

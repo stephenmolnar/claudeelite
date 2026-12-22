@@ -78,12 +78,10 @@ enum SelfTest {
             guard let app = inv.app(forBundleID: "com.stephen.vault") else { return false }
             return app.scope.isEmpty
         }
-        step("scope enforcement: serverlauncher only sees mongo*") {
+        step("scope enforcement: exampleapp only sees its own key") {
             let inv = try Inventory.load()
-            guard let app = inv.app(forBundleID: "com.stephen.serverlauncher") else { return false }
-            let allMongo = app.scope.allSatisfy { $0.hasPrefix("mongoStaging") }
-            let hasNonMongo = app.scope.contains(where: { !$0.hasPrefix("mongoStaging") })
-            return allMongo && !hasNonMongo
+            guard let app = inv.app(forBundleID: "com.stephen.exampleapp") else { return false }
+            return app.scope == ["exampleServiceApiKey"]
         }
         step("scope enforcement: rejects unknown bundle") {
             let inv = try Inventory.load()

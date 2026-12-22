@@ -45,7 +45,7 @@ struct BackupsHealthView: View {
         .appendingPathComponent("Library/Application Support/Vault/backup-archives.json")
 
     private static var archives: [ArchiveSpec] {
-        guard let data = try? Data(contentsOf: configURL),
+        guard !Demo.on, let data = try? Data(contentsOf: configURL),
               let list = try? JSONDecoder().decode([ArchiveSpec].self, from: data) else { return [] }
         return list
     }

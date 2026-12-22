@@ -10,18 +10,13 @@ struct AboutView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 12) {
-                    ZStack {
-                        RoundedRectangle(cornerRadius: 12).fill(Theme.vaultGold.opacity(0.18))
-                        Image(systemName: "lock.shield.fill")
-                            .font(.system(size: 30, weight: .bold))
-                            .foregroundColor(Theme.vaultGold)
-                    }
-                    .frame(width: 64, height: 64)
+                    Image(nsImage: NSApp.applicationIconImage)
+                        .resizable().interpolation(.high).frame(width: 64, height: 64)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Vault")
                             .font(.system(size: 22, weight: .bold))
                             .foregroundColor(Theme.text)
-                        Text("Credentials manager for Stephen's Swift apps")
+                        Text("Credentials manager for your Mac apps")
                             .font(.system(size: 11)).foregroundColor(Theme.dimText)
                         Text("v1.0  ·  Keychain service: com.stephen.tools")
                             .font(.system(size: 10, design: .monospaced))

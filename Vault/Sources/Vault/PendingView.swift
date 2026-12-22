@@ -2,7 +2,7 @@ import SwiftUI
 import Socket
 import VaultCore
 
-/// Secrets other apps (ClaudeElite's Scrub) found in the wild and asked Vault
+/// Secrets other apps submitted and asked Vault
 /// to keep. They wait in the daemon's memory until approved here — Vault.app
 /// stays the only process that writes the keychain.
 @MainActor
@@ -20,6 +20,7 @@ final class PendingStore: ObservableObject {
     )
 
     func start() {
+        if Demo.on { items = Demo.pending; return }
         guard timer == nil else { return }
         Task { await refresh() }
         timer = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in
@@ -50,6 +51,7 @@ final class PendingStore: ObservableObject {
     }
 
     func resolve(_ item: ScanWire.PendingItem, stored: Bool, key: String?) async {
+        if Demo.on { items.removeAll { $0.stage_id == item.stage_id }; return }
         let cfg = config
         let body = ScanWire.PendingResolveRequest(stage_id: item.stage_id, stored: stored, key: key)
         _ = await Task.detached(priority: .userInitiated) {

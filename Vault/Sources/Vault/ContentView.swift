@@ -4,7 +4,7 @@ import VaultCore
 struct ContentView: View {
     @EnvironmentObject var store: VaultStore
     @EnvironmentObject var health: VaultHealth
-    @State private var tab = 0
+    @State private var tab = Demo.tab
 
     var body: some View {
         VStack(spacing: 0) {
@@ -36,8 +36,8 @@ struct ContentView: View {
     private var tabBar: some View {
         HStack(spacing: 0) {
             HStack(spacing: 8) {
-                Image(systemName: "lock.shield.fill")
-                    .font(.system(size: 14)).foregroundColor(Theme.vaultGold)
+                Image(nsImage: NSApp.applicationIconImage)
+                    .resizable().interpolation(.high).frame(width: 20, height: 20)
                 Text("Vault")
                     .font(.system(size: 13, weight: .bold))
                     .foregroundColor(Theme.text)

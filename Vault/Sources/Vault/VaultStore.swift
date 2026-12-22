@@ -69,6 +69,7 @@ final class VaultStore: ObservableObject {
     /// passes sibling secret values so combined probes (X session triple)
     /// can read the other halves of the bundle.
     func recordValidation(account: String) async {
+        guard !Demo.on else { return }
         let value = values[account] ?? ""
         let result = await SecretValidator.validate(
             key: account,
@@ -125,7 +126,7 @@ final class VaultStore: ObservableObject {
     }
 
     private func loadRotation() {
-        if let data = UserDefaults.standard.data(forKey: rotationKey),
+        if let data = Demo.defaults.data(forKey: rotationKey),
            let dict = try? JSONDecoder().decode([String: Date].self, from: data) {
             rotatedAt = dict
         }
@@ -133,12 +134,12 @@ final class VaultStore: ObservableObject {
 
     private func saveRotation() {
         if let data = try? JSONEncoder().encode(rotatedAt) {
-            UserDefaults.standard.set(data, forKey: rotationKey)
+            Demo.defaults.set(data, forKey: rotationKey)
         }
     }
 
     private func loadHealth() {
-        if let data = UserDefaults.standard.data(forKey: healthKey),
+        if let data = Demo.defaults.data(forKey: healthKey),
            let dict = try? JSONDecoder().decode([String: SecretHealth].self, from: data) {
             health = dict
         }
@@ -146,7 +147,7 @@ final class VaultStore: ObservableObject {
 
     private func saveHealth() {
         if let data = try? JSONEncoder().encode(health) {
-            UserDefaults.standard.set(data, forKey: healthKey)
+            Demo.defaults.set(data, forKey: healthKey)
         }
     }
 }

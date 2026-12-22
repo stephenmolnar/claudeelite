@@ -23,6 +23,7 @@ struct AppDependencyScanner {
     }
 
     static func scan() -> [AppRef] {
+        if Demo.on { return Demo.apps }
         guard let root = monorepoApps() else { return [] }
         let fm = FileManager.default
         guard let entries = try? fm.contentsOfDirectory(at: root, includingPropertiesForKeys: nil) else { return [] }

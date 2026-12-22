@@ -27,13 +27,15 @@ public struct AuditEntry: Codable, Identifiable, Sendable {
 @MainActor
 public final class AuditLog: ObservableObject {
     public static let shared = AuditLog()
+    /// Set only by `Vault --demo`, before `shared` is first used.
+    public static var demoDirectory: URL?
     @Published public private(set) var entries: [AuditEntry] = []
 
     private let inner: Socket.AuditLog
     private var cancellable: AnyCancellable?
 
     public init() {
-        let base = FileManager.default
+        let base = Self.demoDirectory ?? FileManager.default
             .urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
             .appendingPathComponent("Vault", isDirectory: true)
         try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
@@ -46,6 +48,7 @@ public final class AuditLog: ObservableObject {
     }
 
     public func record(_ action: String, account: String, app: String = "Vault", note: String? = nil) {
+        guard Self.demoDirectory == nil else { return }
         var extra: [String: String]? = nil
         if !account.isEmpty {
             extra = ["account": account]

@@ -23,7 +23,7 @@ struct SecretEntry: Identifiable, Hashable {
 
 enum SecretCatalog {
     /// All entries, generated from inventory.json.
-    static var all: [SecretEntry] { GeneratedSecretCatalog.all }
+    static var all: [SecretEntry] { Demo.on ? Demo.catalog : GeneratedSecretCatalog.all }
 
     static func entry(for key: String) -> SecretEntry? {
         all.first { $0.key == key }

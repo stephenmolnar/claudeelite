@@ -81,7 +81,7 @@ enum SecretValidator {
             // Use NSRegularExpression so we can pull capture group 1
             // directly. The previous .split(separator:"\"")[3] crashed
             // because Swift's split omits empty subsequences by default —
-            // for `"login": "stephen"` the result has only 3 elements.
+            // for `"login": "octocat"` the result has only 3 elements.
             if let s = String(data: body, encoding: .utf8) {
                 let rx = try? NSRegularExpression(pattern: #""login"\s*:\s*"([^"]+)""#)
                 let range = NSRange(s.startIndex..., in: s)

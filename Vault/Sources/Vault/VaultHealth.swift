@@ -46,6 +46,7 @@ public final class VaultHealth: ObservableObject {
     }
 
     public func start() {
+        if Demo.on { state = .online; roundTripMs = 4; return }
         guard timer == nil else { return }
         // Probe immediately on start, then every `interval` seconds.
         Task { await self.probe() }

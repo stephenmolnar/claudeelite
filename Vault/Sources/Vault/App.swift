@@ -9,6 +9,7 @@ struct VaultApp: App {
     @NSApplicationDelegateAdaptor(VaultAppDelegate.self) var appDelegate
 
     init() {
+        Demo.prepare()
         // Headless seed mode. Run as:
         //   /Applications/Vault.app/Contents/MacOS/Vault --seed-keychain < items.json
         // where items.json is `[{"account":"X","value":"Y"}, ...]`. Writes
@@ -46,7 +47,7 @@ struct VaultApp: App {
                     // Background sweep — runs the issuer-side health
                     // probe for every set secret on a per-kind cadence
                     // (6h for X cookies, 24h for bearers / API keys).
-                    HealthSweep.shared.start(store: store)
+                    if !Demo.on { HealthSweep.shared.start(store: store) }
                 }
         }
         .windowResizability(.contentSize)
@@ -60,6 +61,7 @@ final class VaultAppDelegate: NSObject, NSApplicationDelegate {
         // Block screen capture / recording / AirPlay mirroring of every
         // Vault window. macOS renders captured frames as black for
         // windows whose `sharingType == .none`.
+        if Demo.on { return }
         for w in NSApp.windows { w.sharingType = .none }
         observer = NotificationCenter.default.addObserver(
             forName: NSWindow.didBecomeKeyNotification,

@@ -30,6 +30,9 @@ public enum KeychainStore {
     /// must fail loudly rather than flip this — see ticket INC-b613.
     nonisolated(unsafe) public static var allowDestructiveMigration: Bool = false
 
+    /// Set only by `Vault --demo`: an in-memory store used instead of the keychain.
+    nonisolated(unsafe) public static var demo: [String: String]?
+
     private static func baseQuery(account: String? = nil) -> [String: Any] {
         var q: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
@@ -76,6 +79,7 @@ public enum KeychainStore {
     /// originally created it. Click Always Allow and migration completes;
     /// subsequent launches see no legacy items and exit immediately.
     public static func migrateLegacyToDataProtection() {
+        guard demo == nil else { return }
         var lq = legacyQuery()
         lq[kSecReturnAttributes as String] = true
         lq[kSecReturnData as String] = true
@@ -97,6 +101,7 @@ public enum KeychainStore {
 
     @discardableResult
     public static func write(account: String, value: String) -> Bool {
+        if demo != nil { demo?[account] = value; return true }
         let data = value.data(using: .utf8) ?? Data()
         var base = baseQuery(account: account)
         base[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
@@ -112,6 +117,7 @@ public enum KeychainStore {
     }
 
     public static func read(account: String) -> String? {
+        if let demo { return demo[account] }
         var q = baseQuery(account: account)
         q[kSecReturnData as String] = true
         q[kSecMatchLimit as String] = kSecMatchLimitOne
@@ -137,11 +143,13 @@ public enum KeychainStore {
                 + "after."
             )
         }
+        if demo != nil { demo?[account] = nil; return true }
         let q = baseQuery(account: account)
         return SecItemDelete(q as CFDictionary) == errSecSuccess
     }
 
     public static func allAccounts() -> [String] {
+        if let demo { return demo.keys.sorted() }
         var q = baseQuery()
         q[kSecReturnAttributes as String] = true
         q[kSecMatchLimit as String] = kSecMatchLimitAll

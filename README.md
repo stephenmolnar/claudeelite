@@ -98,6 +98,16 @@ bash scripts/setup-audit-tools.sh     # builds the Swift + Go AST scanners once
 
 ## 3. Vault (install first)
 
+Vault is also available on its own at [stephenmolnar/vault](https://github.com/stephenmolnar/vault).
+
+It needs a provisioning profile, because macOS kills any app that claims a
+keychain access group without one. At
+[developer.apple.com](https://developer.apple.com/account/resources):
+
+1. *Identifiers*: add a macOS App ID with the explicit bundle ID `com.yourname.vault`.
+2. *Profiles*: add a *Developer ID* profile for that App ID and your certificate.
+3. Save it as `Vault/profiles/vault.provisionprofile` (gitignored).
+
 ```bash
 Vault/deploy.sh
 ```
@@ -115,7 +125,8 @@ launchctl print "gui/$(id -u)/com.yourname.vaultd" | head
 ls -la ~/Library/Application\ Support/Vault/secrets.sock
 ```
 
-Add secrets in the Vault GUI (Secrets → *Add*). From the shell:
+Add secrets in the Vault GUI (Secrets → *Add*). Shell scripts, which can't be
+code-signed, use a separate login-keychain copy that `vaultd` doesn't serve:
 
 ```bash
 Vault/scripts/vault-secret list
@@ -231,7 +242,7 @@ Vault-bypass patterns). Don't bypass them with `--no-verify`.
 ## Troubleshooting
 
 - **"ClaudeElite Dev not in login.keychain"** — create the self-signed identity (section 4).
-- **Vault launch fails with `Unsatisfied entitlements: keychain-access-groups`** — Vault must be signed with a *Developer ID Application* identity whose team matches `Vault/Vault.entitlements`.
+- **Vault launch fails with `Unsatisfied entitlements: keychain-access-groups`** — Vault must be signed with a *Developer ID Application* identity whose team matches `Vault/Vault.entitlements`, and needs the provisioning profile from step 3.
 - **Phone shows Disconnected** — Mac and phone must be on the same network; check `curl http://localhost:47821/v1/health` on the Mac.
 - **Chats don't run** — Settings → Account → *Claude Code CLI* card shows sign-in state; use *Sign in*.
 

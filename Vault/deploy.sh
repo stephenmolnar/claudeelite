@@ -7,8 +7,9 @@
 # Environment:
 #   SIGN_IDENTITY   codesigning identity (default: first "Developer ID Application"
 #                   identity in your keychain, else first "Apple Development")
-#   VAULT_PROFILE   optional provisioning profile to embed (default:
-#                   Vault/profiles/vault.provisionprofile if present)
+#   VAULT_PROFILE   Developer ID provisioning profile to embed (default:
+#                   Vault/profiles/vault.provisionprofile). Required: macOS kills
+#                   binaries that claim a keychain access group without one.
 #
 # Team ID and bundle ids come from the repo itself (Vault.entitlements and
 # shared/inventory.json) — run scripts/configure-identity.sh once to set them.
@@ -34,6 +35,7 @@ done
 TEAM_ID=$(/usr/libexec/PlistBuddy -c "Print :keychain-access-groups:0" "$VAULT_DIR/Vault.entitlements" | cut -d. -f1)
 BUNDLE_ID=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["vault_bundle_id"])' "$REPO_ROOT/shared/inventory.json")
 DAEMON_BUNDLE_ID="${BUNDLE_ID}d"
+[[ "$TEAM_ID" != YOUR*ID ]] || { echo "✗ run scripts/configure-identity.sh <TEAM_ID> <BUNDLE_PREFIX> first" >&2; exit 1; }
 
 if [ -z "${SIGN_IDENTITY:-}" ]; then
   SIGN_IDENTITY=$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application: [^"]*\)".*/\1/p' | head -1)
@@ -41,7 +43,8 @@ if [ -z "${SIGN_IDENTITY:-}" ]; then
 fi
 [ -n "${SIGN_IDENTITY:-}" ] || { echo "✗ no codesigning identity found — set SIGN_IDENTITY" >&2; exit 1; }
 PROFILE="${VAULT_PROFILE:-$VAULT_DIR/profiles/vault.provisionprofile}"
-HAVE_PROFILE=0; [ -f "$PROFILE" ] && HAVE_PROFILE=1
+[ -f "$PROFILE" ] || { echo "✗ no provisioning profile at $PROFILE (see README.md, step 3)" >&2; exit 1; }
+HAVE_PROFILE=1
 
 echo "→ team $TEAM_ID · bundle $BUNDLE_ID · identity \"$SIGN_IDENTITY\""
 
@@ -141,7 +144,8 @@ csign --force --options runtime --sign "$SIGN_IDENTITY" --identifier "$BUNDLE_ID
 # Never "succeed" with an ad-hoc or wrong-team signature — peer verification
 # and keychain-access-groups both depend on the TeamIdentifier.
 for bin in "$DEST/Contents/MacOS/Vault" "$DAEMON_APP/Contents/MacOS/vaultd"; do
-  if ! codesign -dv --verbose=2 "$bin" 2>&1 | grep -q "TeamIdentifier=$TEAM_ID"; then
+  sig_info="$(codesign -dv --verbose=2 "$bin" 2>&1 || true)"
+  if ! grep -q "TeamIdentifier=$TEAM_ID" <<<"$sig_info"; then
     echo "✗ $bin is not signed with team $TEAM_ID:" >&2
     codesign -dv --verbose=2 "$bin" 2>&1 | grep -E "Identifier|TeamIdentifier|Authority" >&2
     exit 1
